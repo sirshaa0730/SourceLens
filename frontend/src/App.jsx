@@ -53,8 +53,6 @@ function App() {
   const [isListening, setIsListening] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
 
-  
-
   const handleVoiceInput = () => {
     const SpeechRecognition =
       window.SpeechRecognition ||
@@ -121,7 +119,21 @@ function App() {
     recognition.start();
   };
 
-  
+  // Remove Markdown formatting before sending text to speech.
+  // The original Markdown is still used for displaying the answer.
+  const cleanTextForSpeech = (text) => {
+    return text
+      .replace(/#{1,6}\s?/g, "")
+      .replace(/\*\*(.*?)\*\*/g, "$1")
+      .replace(/__(.*?)__/g, "$1")
+      .replace(/\*(.*?)\*/g, "$1")
+      .replace(/_(.*?)_/g, "$1")
+      .replace(/`{1,3}(.*?)`{1,3}/g, "$1")
+      .replace(/\[(.*?)\]\(.*?\)/g, "$1")
+      .replace(/^\s*[-*+]\s+/gm, "")
+      .replace(/^\s*\d+\.\s+/gm, "")
+      .trim();
+  };
 
   const speakAnswer = (text) => {
     if (!text) {
@@ -137,8 +149,10 @@ function App() {
 
     window.speechSynthesis.cancel();
 
+    const speechText = cleanTextForSpeech(text);
+
     const utterance =
-      new SpeechSynthesisUtterance(text);
+      new SpeechSynthesisUtterance(speechText);
 
     utterance.lang =
       speechLanguages[selectedLanguage.name] ||
@@ -168,8 +182,6 @@ function App() {
       setIsSpeaking(false);
     }
   };
-
-
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -210,7 +222,6 @@ function App() {
       setAnswer(generatedAnswer);
       setSources(data.sources || []);
 
-      
       if (generatedAnswer) {
         speakAnswer(generatedAnswer);
       }
@@ -227,8 +238,6 @@ function App() {
       setLoading(false);
     }
   };
-
-
 
   return (
     <div className="h-screen overflow-hidden bg-[#f8f8ff] text-[#17172b] flex">
@@ -826,7 +835,6 @@ function App() {
   );
 }
 
-
 function FeatureCard({
   icon,
   title,
@@ -855,10 +863,6 @@ function FeatureCard({
     </div>
   );
 }
-
-// =========================
-// SOURCE CARD
-// =========================
 
 function SourceCard({
   number,
