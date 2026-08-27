@@ -53,9 +53,7 @@ function App() {
   const [isListening, setIsListening] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
 
-  // =========================
-  // VOICE INPUT
-  // =========================
+  
 
   const handleVoiceInput = () => {
     const SpeechRecognition =
@@ -123,9 +121,7 @@ function App() {
     recognition.start();
   };
 
-  // =========================
-  // TEXT TO SPEECH
-  // =========================
+  
 
   const speakAnswer = (text) => {
     if (!text) {
@@ -173,9 +169,7 @@ function App() {
     }
   };
 
-  // =========================
-  // ASK SOURCE LENS
-  // =========================
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -216,7 +210,7 @@ function App() {
       setAnswer(generatedAnswer);
       setSources(data.sources || []);
 
-      // Automatically speak the answer
+      
       if (generatedAnswer) {
         speakAnswer(generatedAnswer);
       }
@@ -234,9 +228,7 @@ function App() {
     }
   };
 
-  // =========================
-  // UI
-  // =========================
+
 
   return (
     <div className="h-screen overflow-hidden bg-[#f8f8ff] text-[#17172b] flex">
@@ -834,9 +826,6 @@ function App() {
   );
 }
 
-// =========================
-// FEATURE CARD
-// =========================
 
 function FeatureCard({
   icon,
