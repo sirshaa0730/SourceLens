@@ -119,8 +119,7 @@ function App() {
     recognition.start();
   };
 
-  // Remove Markdown formatting before sending text to speech.
-  // The original Markdown is still used for displaying the answer.
+
   const cleanTextForSpeech = (text) => {
     return text
       .replace(/#{1,6}\s?/g, "")
